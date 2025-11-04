@@ -40,35 +40,32 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF1A1A2E),
-      body: Column(
-        children: [
-          Expanded(
-            child: PageView.builder(
-              controller: _pageController,
-              itemCount: _items.length,
-              itemBuilder: (context, index) {
-                final item = _items[index];
-                return _buildCarouselPage(item);
-              },
+    return Column(
+      children: [
+        Expanded(
+          child: PageView.builder(
+            controller: _pageController,
+            itemCount: _items.length,
+            itemBuilder: (context, index) {
+              final item = _items[index];
+              return _buildCarouselPage(item);
+            },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20.0),
+          child: SmoothPageIndicator(
+            controller: _pageController,
+            count: _items.length,
+            effect: const WormEffect(
+              dotColor: Colors.grey,
+              activeDotColor: Colors.blueAccent,
+              dotHeight: 10,
+              dotWidth: 10,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 60.0),
-            child: SmoothPageIndicator(
-              controller: _pageController,
-              count: _items.length,
-              effect: const WormEffect(
-                dotColor: Colors.grey,
-                activeDotColor: Colors.blueAccent,
-                dotHeight: 10,
-                dotWidth: 10,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

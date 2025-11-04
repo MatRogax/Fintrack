@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:person_finances/app/modules/Home/presenters/pages/home_page.dart';
+import 'package:person_finances/app/modules/accounts/presenters/accounts_page.dart';
+import 'package:person_finances/app/modules/dashboard/presenters/dashboard_page.dart';
+import 'package:person_finances/app/modules/expenses/presenters/expenses_page.dart';
+import 'package:person_finances/app/modules/reports/presenters/reports_page.dart';
+import 'package:person_finances/app/modules/settings/presenters/settings_page.dart';
 import 'package:person_finances/app/widgets/scaffold.dart';
 
 final GoRouter router = GoRouter(
@@ -13,7 +18,7 @@ final GoRouter router = GoRouter(
 
     GoRoute(
       path: '/new-expense',
-      builder: (context, state) => const NewExpenseScreen(),
+      builder: (context, state) => const ExpensesScreen(),
     ),
 
     ShellRoute(

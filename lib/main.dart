@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:person_finances/app/core/config/setup_locator.dart';
 import 'package:person_finances/app/core/routes/routes.dart';
 import 'package:person_finances/app/utils/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setupSyncLocators();
-  await setupAsyncLocators();
+  await configureDependencies();
   runApp(const MyApp());
 }
 
@@ -21,9 +21,6 @@ class MyApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
-      routeInformationParser: router.routeInformationParser,
-      routeInformationProvider: router.routeInformationProvider,
-      routerDelegate: router.routerDelegate,
     );
   }
 }
