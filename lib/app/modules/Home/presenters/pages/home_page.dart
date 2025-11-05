@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:person_finances/app/modules/Home/presenters/widgets/carousel.dart';
 import 'package:person_finances/app/utils/app_colors.dart';
 import 'package:person_finances/app/utils/app_font_style.dart';
@@ -49,7 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               SizedBox(
                 width: size.width * 0.9,
                 child: ElevatedButton(
-                  onPressed: () => null,
+                  onPressed: () => context.go("/register"),
                   style: ElevatedButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),

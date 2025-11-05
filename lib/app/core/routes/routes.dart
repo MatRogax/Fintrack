@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:person_finances/app/modules/Home/presenters/pages/home_page.dart';
 import 'package:person_finances/app/modules/accounts/presenters/accounts_page.dart';
+import 'package:person_finances/app/modules/auth/login/presenters/pages/login_page.dart';
+import 'package:person_finances/app/modules/auth/register/presenters/pages/register_page.dart';
 import 'package:person_finances/app/modules/dashboard/presenters/dashboard_page.dart';
 import 'package:person_finances/app/modules/expenses/presenters/expenses_page.dart';
 import 'package:person_finances/app/modules/reports/presenters/reports_page.dart';
@@ -14,6 +16,14 @@ final GoRouter router = GoRouter(
     GoRoute(
       path: '/onboarding',
       builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/register',
+      builder: (context, state) => const RegisterScreen(),
     ),
 
     GoRoute(
