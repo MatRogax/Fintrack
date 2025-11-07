@@ -17,6 +17,7 @@ class AppTextField extends StatefulWidget {
   final VoidCallback? onTap;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
+  final FocusNode? focusNode;
 
   const AppTextField({
     super.key,
@@ -35,6 +36,7 @@ class AppTextField extends StatefulWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.inputFormatters,
+    this.focusNode,
   });
 
   @override
@@ -54,6 +56,7 @@ class _AppTextFieldState extends State<AppTextField> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
+      focusNode: widget.focusNode,
       initialValue: widget.initialValue,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
