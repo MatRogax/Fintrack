@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:person_finances/app/services/notification_service.dart';
 import 'package:person_finances/app/utils/app_colors.dart';
@@ -52,6 +53,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
             message: 'Usuário cadastrado com sucesso!',
             type: NotificationType.success,
           );
+          context.go('/dashboard', extra: user);
         },
       );
     }

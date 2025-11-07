@@ -10,8 +10,10 @@ import 'package:person_finances/features/modules/expenses/presenters/expenses_pa
 import 'package:person_finances/features/modules/reports/presenters/reports_page.dart';
 import 'package:person_finances/features/modules/settings/presenters/settings_page.dart';
 import 'package:person_finances/app/widgets/scaffold.dart';
+import 'package:person_finances/features/onboarding/presenters/screens/onboarding_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-final GoRouter router = GoRouter(
+final router = GoRouter(
   navigatorKey: NotificationService.navigatorKey,
   initialLocation: '/onboarding',
   routes: [
@@ -29,40 +31,11 @@ final GoRouter router = GoRouter(
       builder: (context, state) => const RegisterScreen(),
     ),
     GoRoute(
-      path: '/new-expense',
-      builder: (context, state) => const ExpensesScreen(),
-    ),
-    ShellRoute(
-      builder:
-          (BuildContext context, GoRouterState state, Widget child) {
-            return GlobalScaffold(child: child);
-          },
-      routes: <RouteBase>[
-        GoRoute(
-          path: '/dashboard',
-          builder: (BuildContext context, GoRouterState state) {
-            return const DashboardScreen();
-          },
-        ),
-        GoRoute(
-          path: '/reports',
-          builder: (BuildContext context, GoRouterState state) {
-            return const ReportsScreen();
-          },
-        ),
-        GoRoute(
-          path: '/accounts',
-          builder: (BuildContext context, GoRouterState state) {
-            return const AccountsScreen();
-          },
-        ),
-        GoRoute(
-          path: '/settings',
-          builder: (BuildContext context, GoRouterState state) {
-            return const SettingsScreen();
-          },
-        ),
-      ],
+      path: '/dashboard',
+      builder: (context, state) {
+        final user = state.extra as User?;
+        return DashboardScreen(user: user);
+      },
     ),
   ],
 );
