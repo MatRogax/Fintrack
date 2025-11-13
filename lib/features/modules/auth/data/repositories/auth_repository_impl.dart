@@ -17,8 +17,18 @@ class AuthRepositoryImpl implements IAuthRepository {
   Future<Either<Failure, User>> login({
     required String email,
     required String password,
-  }) {
-    throw UnimplementedError();
+  }) async {
+    try {
+      final user = await remoteDataSource.login(
+        email: email,
+        password: password,
+      );
+      return Right(user);
+    } on ServerFailure catch (e) {
+      return Left(e);
+    } on AuthException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    }
   }
 
   @override

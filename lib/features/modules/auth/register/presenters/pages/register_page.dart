@@ -29,7 +29,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.darkBackground,
-
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -38,7 +37,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             Icons.arrow_back,
             color: AppColors.lightSurface,
           ),
-          onPressed: () => context.pushNamed(""),
+          onPressed: () => context.go('/onboarding'),
         ),
         title: CircleAvatar(
           backgroundColor: AppColors.darkSurface,

@@ -30,7 +30,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ],
           ),
-          // Further dashboard widgets will be added here
         ],
       ),
     );

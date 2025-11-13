@@ -36,4 +36,29 @@ class AuthRemoteDataSource implements IAuthRemoteDataSource {
       throw ServerFailure(message: e.message);
     }
   }
+
+  @override
+  Future<app.User> login({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final authResponse = await _supabase.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+
+      if (authResponse.user == null) {
+        throw Exception('Usuário não encontrado.');
+      }
+
+      return app.User(
+        id: authResponse.user!.id,
+        email: authResponse.user!.email!,
+        name: authResponse.user!.userMetadata?['full_name'],
+      );
+    } on AuthApiException catch (e) {
+      throw ServerFailure(message: e.message);
+    }
+  }
 }

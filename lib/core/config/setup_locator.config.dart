@@ -45,7 +45,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i124.RegisterUseCase>(
       () => _i124.RegisterUseCase(gh<_i357.IAuthRepository>()),
     );
-    gh.singleton<_i906.RegisterController>(
+    gh.factory<_i906.RegisterController>(
       () => _i906.RegisterController(gh<_i124.RegisterUseCase>()),
     );
     return this;

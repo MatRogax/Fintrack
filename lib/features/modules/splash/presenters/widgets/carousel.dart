@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:person_finances/features/modules/Home/presenters/widgets/carousel_item.dart';
+import 'package:person_finances/features/modules/splash/presenters/widgets/carousel_item.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingCarousel extends StatefulWidget {

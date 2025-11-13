@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:person_finances/features/modules/Home/presenters/widgets/carousel.dart';
+import 'package:person_finances/features/modules/splash/presenters/widgets/carousel.dart';
 import 'package:person_finances/app/utils/app_colors.dart';
 import 'package:person_finances/app/utils/app_font_style.dart';
 
