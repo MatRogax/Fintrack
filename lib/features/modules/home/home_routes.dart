@@ -7,7 +7,7 @@ class HomeRoutes {
     GoRoute(
       path: '/dashboard',
       builder: (context, state) {
-        final user = state.extra as User?;
+        final user = Supabase.instance.client.auth.currentUser;
         return DashboardScreen(user: user);
       },
     ),

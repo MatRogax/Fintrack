@@ -31,13 +31,6 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: AppColors.lightSurface,
-          ),
-          onPressed: () => context.go('/onboarding'),
-        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
@@ -45,17 +38,11 @@ class _LoginScreenState extends State<LoginScreen> {
           vertical: 10,
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             AppText(
               "Bem-vindo de volta!",
               type: AppTextStyle.titleLarge,
-              color: AppColors.textPrimaryDark,
-            ),
-            SizedBox(height: size.height * 0.01),
-            AppText(
-              "Faça login para continuar.",
-              type: AppTextStyle.paragraphMedium,
               color: AppColors.textPrimaryDark,
             ),
             SizedBox(height: size.height * 0.04),
@@ -65,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 AppText(
-                  "Não tem uma conta? ",
+                  "Não tem uma conta?",
                   type: AppTextStyle.paragraphMedium,
                   color: AppColors.textPrimaryDark,
                 ),
