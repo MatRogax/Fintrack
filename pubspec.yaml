@@ -46,6 +46,9 @@ dependencies:
   dartz: ^0.10.1
   equatable: ^2.0.5
   supabase_flutter: ^2.10.3
+  flutter_animate: ^4.5.2
+  shimmer: ^3.0.0
+  fl_chart: ^1.1.1
 
 dev_dependencies:
   flutter_test:

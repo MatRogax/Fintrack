@@ -46,7 +46,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             message: 'Login realizado com sucesso!',
             type: NotificationType.success,
           );
-          context.go('/dashboard', extra: user);
+          context.go('/loading');
         },
       );
     }

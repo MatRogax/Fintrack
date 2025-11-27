@@ -17,20 +17,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final userName = widget.user?.userMetadata?['name'] ?? 'User';
 
     return GlobalScaffold(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(child: const Icon(Icons.wallet)),
-              const SizedBox(width: 10),
-              AppText(
-                "Welcome Back, $userName!",
-                type: AppTextStyle.titleMedium,
-              ),
-            ],
-          ),
-        ],
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(child: const Icon(Icons.wallet)),
+                const SizedBox(width: 10),
+                AppText(
+                  "Welcome Back, $userName!",
+                  type: AppTextStyle.titleMedium,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
